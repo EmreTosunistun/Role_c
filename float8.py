@@ -1,5 +1,8 @@
 # float8.py - İskelet (başlangıç iskeletim)
 
+#unpack_float8 , pack_float8 kısımlarıının başlangıcıdır aynı zamanda içerisindee FloatOverflowError'a da yer verdim
+
+
 class FloatOverflowError(Exception):
     """Üs 3'ün üzerine çıktığında fırlatılır."""
     pass
@@ -30,6 +33,11 @@ def pack_float8(sign, exp, mant, is_zero=False):
     exp_bits = (exp_excess & 0x7) << 4
     mant_bits = mant & 0xF
     return sign_bit | exp_bits | mant_bits
+  
+
+   #add_float8 başlangıcıdır
+
+
     def add_float8(a, b):
     """İki 8 bitlik kayan nokta sayıyı (a ve b) bit düzeyinde toplar."""
     sign_a, exp_a, mant_a, zero_a = unpack_float8(a)
@@ -86,3 +94,20 @@ def pack_float8(sign, exp, mant, is_zero=False):
 
     # Tekrardan 8 bite dönüştürme 
     return pack_float8(res_sign, exp, res_mant)
+   
+
+   #float8_to_decimal kısmının başlangıcıdır
+   
+   
+    def float8_to_decimal(byte):
+    """8 bitlik  sayıyı ondalıga çevirir."""
+    sign, exp, mant, is_zero = unpack_float8(byte)
+    if is_zero
+        return 0.0
+
+    
+    fraction = mant / 16.0
+    value = fraction * (2 ** exp)
+    return -value if sign = 1 else value
+
+    #Burada yazmış olduğum kodlar ile 8 bitlik kayan nokta sayı sistemini tamamlamış bulunmaktayım
